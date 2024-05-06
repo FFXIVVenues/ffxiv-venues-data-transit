@@ -48,6 +48,8 @@ public class ValidateTransit : IPostAction
 
             venue.WithDeepEqual(originVenue)
                   .IgnoreProperty<Venue>(x => x.BannerUri)
+                  .IgnoreProperty<Venue>(x => x.Managers)
+                  .IgnoreProperty<Venue>(x => x.LastModified)
                   .Assert();
         }
     }

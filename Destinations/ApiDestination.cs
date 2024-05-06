@@ -28,6 +28,7 @@ public class ApiDestination : IDestination, IDisposable
     public bool SendBanners { get; set; } = true;
     public bool SendApprovals { get; set; } = true;
     public bool SendAdded { get; set; } = true;
+    public bool SendLastModified { get; set; } = true;
 
     public async Task SendAsync(Venue[] venues)
     {
@@ -68,6 +69,12 @@ public class ApiDestination : IDestination, IDisposable
                 var response = await this._httpClient.PutAsJsonAsync($"/venue/{venue.Id}/approved", venue.Approved);
                 if (!response.IsSuccessStatusCode)
                     _ = Console.Error.WriteLineAsync($"Failed to set added date for venue {venue.Id}, API responded with status code '{response.StatusCode}'.");
+            }
+            if (this.SendLastModified)
+            {
+                var response = await this._httpClient.PutAsJsonAsync($"/venue/{venue.Id}/lastmodified", venue.LastModified);
+                if (!response.IsSuccessStatusCode)
+                    _ = Console.Error.WriteLineAsync($"Failed to set last modified date for venue {venue.Id}, API responded with status code '{response.StatusCode}'.");
             }
             Console.WriteLine($"Sent venue {venue.Id}");
         }

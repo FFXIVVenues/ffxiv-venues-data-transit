@@ -10,13 +10,13 @@ public class NormalizeScheduleTransformer : ITransformer
         Console.WriteLine($"Transforming venues; normalizing schedule.");
         foreach (var venue in venues)
         {
-            if (venue.Openings == null || !venue.Openings.Any())
+            if (venue.Schedule == null || !venue.Schedule.Any())
             {
                 Console.WriteLine($"Skipping venue '{venue.Id}'; no openings.");
                 continue;
             }
 
-            foreach (var opening in venue.Openings)
+            foreach (var opening in venue.Schedule)
             {
                 if (opening.Start.NextDay)
                 {
