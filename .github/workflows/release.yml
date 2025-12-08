@@ -1,4 +1,4 @@
-name: Build and publish Data Transit's docker image
+name: Build and publish Data Transit
 
 on:
   push:
