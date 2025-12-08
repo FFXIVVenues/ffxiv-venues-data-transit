@@ -2,19 +2,21 @@
 ENV TZ=Etc/Utc
 ENV DEBIAN_FRONTEND=noninteractive
 RUN apt update
-RUN apt install -y libcurl4
-RUN apt install -y dotnet-runtime-7.0
-RUN apt install -y tzdata
-WORKDIR /app
+RUN apt install -y wget libcurl4 tzdata libicu74
 
-FROM ubuntu:latest AS build
+RUN wget https://dot.net/v1/dotnet-install.sh -O dotnet-install.sh
+RUN chmod +x dotnet-install.sh
+RUN ln -s /usr/share/dotnet/dotnet /usr/bin/dotnet
+
+FROM base AS build
 COPY . /src
-RUN apt update
-RUN apt install -y libcurl4
-RUN apt install -y dotnet-sdk-7.0
+RUN ./dotnet-install.sh --channel 10.0 --install-dir /usr/share/dotnet
 RUN dotnet publish /src/FFXIVVenues.DataTransit.csproj -c Release -o /src/build
 
 FROM base AS final
+
+RUN ./dotnet-install.sh --channel 10.0 --runtime aspnetcore --install-dir /usr/share/dotnet
+
 WORKDIR /app
 COPY --from=build /src/build .
 ENTRYPOINT ["dotnet", "FFXIVVenues.DataTransit.dll"]
